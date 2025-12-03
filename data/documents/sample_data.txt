@@ -1,0 +1,42 @@
+AI Support Agent - Knowledge Base
+
+Welcome to the AI Support Agent! This is a sample document to help you get started.
+
+About the System:
+The AI Support Agent is a RAG-based chatbot integrated with LangGraph for intelligent agent orchestration.
+It can answer questions based on your documents and have general conversations.
+
+Key Features:
+1. Retrieval Augmented Generation (RAG) - Answers questions using your documents
+2. LangGraph Agent Orchestration - Intelligently routes queries to appropriate tools
+3. Multi-Tool Support - RAG, General Chat, and Document Management
+4. Conversation Memory - Maintains context across conversations
+5. Document Upload - Add new documents through the web interface
+
+Technologies Used:
+- LangChain & LangGraph for agent orchestration
+- Groq API for fast LLM inference
+- ChromaDB for vector storage
+- Sentence Transformers for embeddings
+- FastAPI for the backend API
+- Streamlit for the web interface
+
+How to Use:
+1. Upload your documents through the web interface
+2. Ask questions about your documents
+3. Have general conversations
+4. The agent automatically routes your query to the right tool
+
+Best Practices:
+- Upload documents in supported formats: PDF, DOCX, TXT
+- Ask specific questions for better RAG results
+- Use the clear chat button to start fresh conversations
+- Check the sources to verify information
+
+Technical Details:
+- Chunk size: 1000 characters with 200 character overlap
+- Embedding model: sentence-transformers/all-MiniLM-L6-v2
+- LLM: mixtral-8x7b-32768 (via Groq API)
+- Vector store: ChromaDB with persistent storage
+
+For more information, check the README.md file in the project root.

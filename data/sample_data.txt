@@ -1,0 +1,289 @@
+AI Support Agent - Sample Knowledge Base
+
+Welcome to the AI Support Agent! This is a sample document to help you get started.
+
+=== ABOUT THE SYSTEM ===
+
+The AI Support Agent is a RAG-based chatbot integrated with LangGraph for intelligent agent orchestration.
+It can answer questions based on your documents and have general conversations.
+
+=== KEY FEATURES ===
+
+1. Retrieval Augmented Generation (RAG)
+   - Answers questions using your documents
+   - Provides source citations for transparency
+   - Semantic search for relevant information
+
+2. LangGraph Agent Orchestration
+   - Intelligently routes queries to appropriate tools
+   - Maintains conversation state
+   - Handles complex multi-step interactions
+
+3. Multi-Tool Support
+   - RAG Tool: Knowledge base queries
+   - General Chat: Conversational interactions
+   - Document Management: Upload and manage documents
+
+4. Conversation Memory
+   - Maintains context across conversations
+   - Remembers previous interactions
+   - Provides coherent multi-turn dialogues
+
+5. Document Upload
+   - Add new documents through the web interface
+   - Supports PDF, DOCX, and TXT formats
+   - Automatic processing and indexing
+
+=== TECHNOLOGIES USED ===
+
+LangChain & LangGraph:
+  - Framework for building LLM applications
+  - Agent orchestration and state management
+  - Tool integration and routing
+
+Ollama:
+  - Local LLM inference
+  - No API costs or rate limits
+  - Privacy-first approach
+
+ChromaDB:
+  - Vector database for embeddings
+  - Efficient similarity search
+  - Persistent storage
+
+Sentence Transformers:
+  - Text embedding generation
+  - Semantic understanding
+  - Free and open-source
+
+FastAPI:
+  - Modern Python web framework
+  - Async support
+  - Automatic API documentation
+
+Streamlit:
+  - Interactive web interface
+  - Easy deployment
+  - Real-time updates
+
+=== HOW TO USE ===
+
+1. Upload Documents
+   - Click on "Upload Document" in the sidebar
+   - Select PDF, DOCX, or TXT files
+   - Click "Process Document"
+   - Wait for confirmation
+
+2. Ask Questions
+   - Type your question in the chat input
+   - Press Enter to submit
+   - View the AI's response
+   - Check sources for verification
+
+3. General Conversation
+   - Have natural conversations
+   - Ask follow-up questions
+   - Use context from previous messages
+
+4. Clear Chat
+   - Use "Clear Chat History" button
+   - Start fresh conversations
+   - Reset conversation state
+
+=== BEST PRACTICES ===
+
+For RAG Queries:
+- Ask specific questions about your documents
+- Use keywords from your knowledge base
+- Check sources to verify information
+- Rephrase if needed for better results
+
+For General Chat:
+- Be conversational and natural
+- Ask follow-up questions
+- Provide context when needed
+
+For Document Upload:
+- Use clear, well-structured documents
+- Prefer text-based PDFs over scanned images
+- Organize documents by topic
+- Update documents regularly
+
+=== TECHNICAL DETAILS ===
+
+Chunk Configuration:
+- Chunk size: 1000 characters
+- Chunk overlap: 200 characters
+- Separator: Double newlines, single newlines, spaces
+
+Embedding Model:
+- Model: sentence-transformers/all-MiniLM-L6-v2
+- Dimensions: 384
+- Device: CPU (can be configured for GPU)
+
+LLM Configuration:
+- Model: Llama 3.2 3B
+- Provider: Ollama
+- Temperature: 0.7
+- Max tokens: 2048
+
+Vector Store:
+- Database: ChromaDB
+- Collection: documents
+- Persistence: Local filesystem
+
+=== ARCHITECTURE OVERVIEW ===
+
+The system follows a layered architecture:
+
+1. Presentation Layer (Streamlit UI)
+   - User interface
+   - File upload
+   - Chat display
+
+2. API Layer (FastAPI)
+   - REST endpoints
+   - Request validation
+   - Response formatting
+
+3. Agent Layer (LangGraph)
+   - Intent routing
+   - Tool selection
+   - State management
+
+4. Tool Layer
+   - RAG Tool
+   - General Chat Tool
+   - Document Tool
+
+5. Data Layer
+   - Vector store (ChromaDB)
+   - Document storage
+   - Embeddings
+
+=== CONFIGURATION ===
+
+Environment Variables:
+- LLM_PROVIDER: ollama
+- OLLAMA_MODEL: llama3.2:3b
+- EMBEDDING_MODEL: sentence-transformers/all-MiniLM-L6-v2
+- CHUNK_SIZE: 1000
+- CHUNK_OVERLAP: 200
+- TOP_K_RETRIEVAL: 4
+
+Directory Structure:
+- config/: Configuration files
+- src/: Source code
+  - rag/: RAG components
+  - agent/: Agent components
+  - llm/: LLM clients
+  - api/: API implementation
+  - ui/: Web interface
+- data/: Data storage
+- scripts/: Utility scripts
+- tests/: Test suite
+
+=== TROUBLESHOOTING ===
+
+Cannot connect to Ollama:
+- Ensure Ollama is installed
+- Check if Ollama service is running
+- Verify model is pulled: ollama pull llama3.2:3b
+- Check URL: http://localhost:11434
+
+No documents in knowledge base:
+- Upload documents via web interface
+- Check documents directory
+- Verify file formats (PDF, DOCX, TXT)
+- Run initialization script
+
+Slow responses:
+- Check system resources
+- Consider using GPU for embeddings
+- Reduce chunk size if needed
+- Optimize document count
+
+Import errors:
+- Install all dependencies: pip install -r requirements.txt
+- Check Python version (3.9+)
+- Verify virtual environment
+
+=== DEPLOYMENT ===
+
+Development:
+1. Install dependencies
+2. Configure environment (.env)
+3. Initialize RAG system
+4. Start API and UI servers
+
+Production:
+1. Use proper WSGI server (Gunicorn)
+2. Configure reverse proxy (Nginx)
+3. Set up SSL certificates
+4. Configure CORS properly
+5. Monitor logs and metrics
+6. Set up backups for vector store
+
+=== SECURITY CONSIDERATIONS ===
+
+Privacy:
+- All processing happens locally
+- No data sent to external APIs
+- Documents stored on local filesystem
+
+Authentication:
+- Add authentication middleware in production
+- Use API keys for access control
+- Implement rate limiting
+
+Data Protection:
+- Encrypt sensitive documents
+- Use secure file storage
+- Regular backups
+- Access logging
+
+=== EXTENDING THE SYSTEM ===
+
+Adding New Tools:
+1. Create tool class in src/agent/tools.py
+2. Implement run() method
+3. Register in TOOLS dictionary
+4. Update router logic
+
+Adding New Document Types:
+1. Add loader in document_loader.py
+2. Update file validation
+3. Test processing
+
+Integrating Different LLMs:
+1. Create client in src/llm/
+2. Update factory.py
+3. Configure in settings.py
+
+=== PERFORMANCE OPTIMIZATION ===
+
+Vector Store:
+- Use batch operations
+- Optimize chunk size
+- Regular maintenance
+
+LLM:
+- Use quantized models
+- Configure GPU acceleration
+- Adjust temperature and tokens
+
+Caching:
+- Cache frequently accessed documents
+- Cache embeddings
+- Use Redis for session management
+
+=== SUPPORT AND DOCUMENTATION ===
+
+For more information:
+- Check README.md in project root
+- Review code documentation
+- See API docs at /docs endpoint
+- Visit LangChain documentation
+- Check Ollama documentation
+
+This knowledge base will help you understand and use the AI Support Agent effectively!
